@@ -198,6 +198,23 @@ The following things help here:
 5. CivilizationIV.ini: Paging out units and unit animations 
 6. CivilizationIV.ini: Play in windowed mode and not in full screen
 
+### Unpack RI art to reduce memory allocation failures
+
+Civ IV: Beyond the Sword is a 32-bit game. Its mapped `.FPK` art archives take up part of the 4 GB virtual address space available to a Large Address Aware executable on 64-bit Windows. Keeping the art as loose files can free address space for late-game turns on large maps and reduce memory allocation failures (MAFs). Only the needed graphics are then loaded instead of all graphics, which would be loaded if you load the packed versions. Expect slower startup. [CivFanatics memory measurements](https://forums.civfanatics.com/threads/memory-allocation-crashes.694013/page-4) · [Realism Invictus Unpacked release notes](https://forums.civfanatics.com/resources/realism-invictus-unpacked-version.32600/)
+
+1. Close Civ IV. For an existing campaign, make a copy of the save and keep using the same custom RI build.
+2. From this repository's root, run the unpack script in PowerShell. It defaults to the Steam RI `Assets` folder and the `PakBuild.exe` used by `ripak2`.
+
+   ```powershell
+   .\pakbuilder-script\unpack_pak_filkes.ps1
+   ```
+
+   For a different installation or PakBuild location, pass `-Assets` and `-PakBuild` with the corresponding paths.
+
+3. The script copies the original `.FPK` files to a timestamped folder under `D:\temp`, extracts the archives, and copies the loose art into the RI mod's `Assets\Art` while preserving existing loose files. It removes the original archives from the mod after the copy succeeds. This uses the assets from your installed RI build, including when you use a self-compiled `CvGameCoreDLL.dll`.
+4. Relaunch RI and test the same late-game save. For an exact rollback, restore a copy of the original RI `Assets` folder taken before running the script. The backup under `D:\temp` contains the original archives.
+
+
 ### Out of Sync Errors Unnoticed
 The problem was that there emerged lots of out of sync errors early in the game. The worst thing was that it is not always noticeable that out of sync occurs. After some time, you see different things than other players. We play one very fast computer, two „normal“ computers and a slow laptop. It seems that the different speeds at which the computers are able to start a new turn cause frequent out of sync errors. 
 
