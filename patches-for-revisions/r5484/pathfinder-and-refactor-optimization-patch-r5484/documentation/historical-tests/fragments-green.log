@@ -1,0 +1,11 @@
+"D:\110m_Programme_Special_AN517-41\civ4coredll-deps\Microsoft Visual C++ Toolkit 2003\bin\cl.exe" /nologo /EHsc /MD /O2 "/ID:\110m_Programme_Special_AN517-41\civ4coredll-deps\Microsoft Visual C++ Toolkit 2003\include" D:\210_Projects\25_Civ4_RI\civ4mods-code_r5469_memallocationfailure\temp\Combined_Solution_r5484_mitigated\tests\fragments_green.cpp /FeD:\210_Projects\25_Civ4_RI\civ4mods-code_r5469_memallocationfailure\temp\Combined_Solution_r5484_mitigated\tests\fragments_green.exe /FoD:\210_Projects\25_Civ4_RI\civ4mods-code_r5469_memallocationfailure\temp\Combined_Solution_r5484_mitigated\tests\fragments_green.obj /link "/LIBPATH:D:\110m_Programme_Special_AN517-41\civ4coredll-deps\Microsoft Visual C++ Toolkit 2003\lib" "/LIBPATH:D:\110m_Programme_Special_AN517-41\civ4coredll-deps\Microsoft Platform SDK\Lib"
+fragments_green.cpp
+initialize exit=0 PASS initialize
+boundary exit=0 PASS boundary
+sparse exit=0 PASS sparse
+retry exit=0 PASS retry
+failure exit=0 PASS failure
+limit exit=0 PASS limit
+domain exit=0 PASS domain
+route exit=0 route calls avoided=7443; PASS route
+stress exit=0 PASS stress

@@ -1,0 +1,122 @@
+#include <vector>
+#include <new>
+#include <stdlib.h>
+#include <stdio.h>
+#include <assert.h>
+static bool failAllocation=false;
+static int allocations=0;
+void* operator new(size_t n) throw(std::bad_alloc) {
+    ++allocations;
+    if(failAllocation) throw std::bad_alloc();
+    void* p=malloc(n ? n : 1);
+    if(!p) throw std::bad_alloc();
+    return p;
+}
+void operator delete(void* p) throw() { free(p); }
+struct CvSymbol { int id; bool alive; };
+static CvSymbol pool[4096];
+static int created=0,destroyed=0,calls=0;
+static bool failCreate=false;
+static unsigned trace=0;
+static unsigned events[4096][3];
+static int eventCount=0;
+static void event(unsigned a,unsigned b=0,unsigned c=0) {
+    assert(eventCount<4096); events[eventCount][0]=a; events[eventCount][1]=b; events[eventCount++][2]=c;
+    trace=trace*33+a; trace=trace*33+b; trace=trace*33+c;
+}
+struct EngineError {};
+struct CvPlot;
+struct Engine {
+    CvSymbol* createSymbol() {
+        ++calls;
+        if(failCreate) throw EngineError();
+        assert(created<4096);
+        CvSymbol* p=&pool[created]; p->id=created++; p->alive=true;
+        event(1,p->id); return p;
+    }
+    void destroy(CvSymbol*& p) { assert(p && p->alive); event(2,p->id); p->alive=false; ++destroyed; p=0; }
+    void setTypeYield(CvSymbol* p,int y,int n) { event(3,p->id,y*100+n); }
+    int getID(CvSymbol* p) { event(4,p->id); return p->id; }
+    void init(CvSymbol* p,int id,int layer,int,CvPlot*) { assert(id==p->id); event(5,id,layer); }
+} engine;
+struct DLL { Engine* getSymbolIFace() { return &engine; } } dll;
+static DLL* gDLL=&dll;
+enum YieldTypes { FOOD,PRODUCTION,COMMERCE };
+typedef int SymbolTypes;
+const int NUM_YIELD_TYPES=3;
+#define LIMIT_RANGE(lo,v,hi) { if(v<lo) v=lo; if(v>hi) v=hi; }
+struct Globals { bool IsGraphicsInitialized() { return true; } int getDefineINT(const char*) { return 5; } } GC;
+struct CvPlot {
+    std::vector<CvSymbol*> m_symbols;
+    CvSymbol* addSymbol();
+    void deleteAllSymbols();
+    int getNumSymbols() const;
+    CvSymbol* getSymbol(int iID) const;
+    void updateSymbols();
+    bool shouldHaveFullGraphics() { return true; }
+    int calculateYield(YieldTypes t,bool) { return t==FOOD ? 10 : (t==PRODUCTION ? 3 : 0); }
+    void updateSymbolDisplay() { event(6); }
+    void updateSymbolVisibility() { event(7); }
+};
+// ACTUAL_SOURCE
+int main() {
+    assert(sizeof(void*)==4);
+    CvPlot p;
+    for(int i=0;i<100;++i) {
+        CvSymbol* result=p.addSymbol();
+        assert(result==&pool[i] && p.m_symbols[i]==result);
+        for(int j=0;j<=i;++j) assert(p.m_symbols[j]==&pool[j]);
+        event(8,p.m_symbols.capacity());
+    }
+    p.deleteAllSymbols(); p.deleteAllSymbols(); assert(created==destroyed);
+    CvPlot updates;
+    updates.updateSymbols(); updates.updateSymbols(); updates.deleteAllSymbols();
+    assert(created==destroyed); printf("SUCCESS_TRACE %u",trace);
+    for(int e=0;e<eventCount;++e) printf(" %u,%u,%u",events[e][0],events[e][1],events[e][2]);
+    puts("");
+    for(int spareCase=0;spareCase<2;++spareCase) {
+        CvPlot q; q.m_symbols.reserve(spareCase ? 4 : 1);
+        CvSymbol* first=q.addSymbol(); int c=created,d=destroyed;
+        failCreate=true; bool caught=false;
+        try { q.addSymbol(); } catch(const EngineError&) { caught=true; }
+        failCreate=false;
+        assert(caught && created==c && destroyed==d && q.m_symbols.size()==1 && q.m_symbols[0]==first);
+        assert(q.addSymbol()==&pool[c]);
+        q.deleteAllSymbols(); q.deleteAllSymbols(); assert(created==destroyed);
+    }
+    puts("PASS engine throw growth/no-growth; retry and repeated cleanup, no double destroy");
+    CvPlot spare; spare.m_symbols.reserve(4); int a=allocations;
+    failAllocation=true; CvSymbol* result=spare.addSymbol(); failAllocation=false;
+    assert(allocations==a && spare.m_symbols[0]==result); spare.deleteAllSymbols();
+    puts("PASS no-growth publication performs no allocation");
+    int orphan=0;
+    for(int existing=0;existing<2;++existing) {
+        CvPlot q; CvSymbol* first=0;
+        if(existing) { q.m_symbols.reserve(1); first=q.addSymbol(); }
+        int c=created,d=destroyed,k=calls; size_t cap=q.m_symbols.capacity();
+        bool caught=false; failAllocation=true;
+        try { q.addSymbol(); } catch(const std::bad_alloc&) { caught=true; }
+        failAllocation=false;
+        assert(caught && q.m_symbols.size()==existing && q.m_symbols.capacity()==cap);
+        if(existing) assert(q.m_symbols[0]==first);
+        int lost=created-c; assert(destroyed==d);
+        if(lost) { assert(lost==1 && calls==k+1); ++orphan; } else assert(calls==k);
+        q.deleteAllSymbols(); q.deleteAllSymbols();
+        printf("%s orphan=%d existing=%d; bad_alloc propagated; owned entries cleaned once\n",lost ? "FAIL" : "PASS",lost,existing);
+        // Dispose baseline orphan only after proving actual cleanup cannot find it.
+        if(lost) { assert(pool[c].alive); CvSymbol* leaked=&pool[c]; engine.destroy(leaked); }
+        assert(created==destroyed);
+    }
+    // Both failures pending: baseline reaches engine first; preflight reaches allocator first.
+    CvPlot both; int k=calls; bool memory=false,engineFailure=false;
+    failAllocation=true; failCreate=true;
+    try { both.addSymbol(); }
+    catch(const std::bad_alloc&) { memory=true; }
+    catch(const EngineError&) { engineFailure=true; }
+    failAllocation=false; failCreate=false;
+    assert(both.m_symbols.empty() && created==destroyed);
+    if(orphan) assert(engineFailure && !memory && calls==k+1);
+    else assert(memory && !engineFailure && calls==k);
+    puts(orphan ? "PASS baseline dual failure reaches engine first" : "PASS preflight dual failure propagates bad_alloc before engine call");
+    return orphan ? 1 : 0;
+}

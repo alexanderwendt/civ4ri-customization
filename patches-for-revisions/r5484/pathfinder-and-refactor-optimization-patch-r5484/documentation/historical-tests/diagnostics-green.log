@@ -1,0 +1,6 @@
+PASS cpp host behavior preserved, context and bounds verified
+PASS handled host behavior preserved, context and bounds verified
+PASS unhandled host behavior preserved, context and bounds verified
+PASS telemetry: 4101 actual VA/memory samples, 1 MiB ring bound
+PASS failure-exception host behavior preserved, context and bounds verified
+PASS budget-exception host behavior preserved, context and bounds verified

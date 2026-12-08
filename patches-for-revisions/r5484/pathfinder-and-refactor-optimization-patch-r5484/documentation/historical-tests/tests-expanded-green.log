@@ -1,0 +1,12 @@
+PASS success
+PASS stale
+PASS nonmatching
+PASS truncate
+PASS rotation
+PASS rewrite
+PASS failure
+PASS exit
+PASS identity
+PASS ambiguous
+PASS missing
+PASS partial-baseline

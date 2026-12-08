@@ -1,0 +1,13 @@
+PASS pinned final diagnostics baseline unchanged: 1178 files
+PASS only addSymbol differs bytewise; domain setter/headers/serializers/callers/diagnostics unchanged; build inputs match
+PASS PE32 x86 LARGEADDRESSAWARE; exports unchanged: 1418 names, 1418 slots
+PASS DLL/PDB RSDS: deb475fe39a16a48a880bd4aa800bff6 age 106
+PASS approved helper + matching PDB + source/build script unchanged
+PASS 107 clean Release objects
+{
+  "CvGameCoreDLL.dll": "ceecb0e9767107e95396fa3767dfc4220568d7dd77de4b36914cb8ad482bb64a",
+  "CvGameCoreDLL.pdb": "6786e44568b7932feb1eab396580e7f4dc25304085636192b5f477b8aa0cb772",
+  "RiCrashCapture.exe": "87532fb5bd0276c342000e505007f0a707a0992f2ecea47eb50d52640e7665ad",
+  "RiCrashCapture.pdb": "6d7f33084f4876d116af4339f64cecb0984044a8f8bc75ec2feb0c0a20204b0b",
+  "resource-hardening.patch": "4df9f9e5598c48b9ef2a9bfe6c72c497e25d8c9d66b455bea50b7093c7c97c31"
+}

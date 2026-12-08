@@ -1,0 +1,2 @@
+admission exit 0 PASS: paused callback survives FreeLibrary; no post-shutdown record I/O; last error/search preserved
+unload exit 0 PASS: paused callback survives FreeLibrary; no post-shutdown record I/O; last error/search preserved

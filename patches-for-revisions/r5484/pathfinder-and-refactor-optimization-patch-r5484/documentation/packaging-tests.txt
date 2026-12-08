@@ -1,0 +1,125 @@
+$ C:/Program Files/Git/usr/bin/bash.exe -n build/build_release.sh
+$ C:/Program Files/Git/usr/bin/bash.exe -n build/build_helper_tests.sh
+$ python -B optional/python/validation/provenance.py --target D:\210_Projects\25_Civ4_RI\civ4mods-code_r5469_memallocationfailure\temp\refactor-optimization-patch-r5484\optional\python\baseline
+PASS: target contains exact original r5484 files (read-only check)
+Components/Contrib/MonkeyTools.py
+  original 8827181ab12cb1471d2c5cd787f1e3b5a62f79b691e486c011d4bb8f5cd67f3f
+  modified 71624a3ced3f5e5bd509b3b1250e25a9286c7e3dffd8da664ee6f7436cb4dfef
+CvEventManager.py
+  original df552e06caa79caff4dd448d2d615c16e628bf6c4ad57585d24bd82a94845b4a
+  modified 9279b9db567dfb07b3d64ffcda7db88001bad03187b4a113715ac93cf903f6e2
+Components/BarbCiv.py
+  original 9cb54c46e2c005ffe651155bf8955838db051b9df36ad2b42d23f565839eceaa
+  modified 53cd0be6fd78cfd061c17bd19338761e531bac9316384294ab9081ad0588836c
+Components/SlaveryRebellion.py
+  original 3e891e2b1bdd603edb119552b190b8cff231fb50e01afe7f254718c9c054bcb2
+  modified 299d195d05050d5e2c995382cebd753b0d0706f6605957c0f495cb8060b17297
+PASS: 4 immutable baseline files; four overlay files; patch and byte/CRLF guards
+PASS optional guard rejects modified overlay as original target
+$ python -B tests/test_symbols.py
+baseline:
+SUCCESS_TRACE 1757530106 1,0,0 8,1,0 1,1,0 8,2,0 1,2,0 8,3,0 1,3,0 8,4,0 1,4,0 8,6,0 1,5,0 8,6,0 1,6,0 8,9,0 1,7,0 8,9,0 1,8,0 8,9,0 1,9,0 8,13,0 1,10,0 8,13,0 1,11,0 8,13,0 1,12,0 8,13,0 1,13,0 8,19,0 1,14,0 8,19,0 1,15,0 8,19,0 1,16,0 8,19,0 1,17,0 8,19,0 1,18,0 8,19,0 1,19,0 8,28,0 1,20,0 8,28,0 1,21,0 8,28,0 1,22,0 8,28,0 1,23,0 8,28,0 1,24,0 8,28,0 1,25,0 8,28,0 1,26,0 8,28,0 1,27,0 8,28,0 1,28,0 8,42,0 1,29,0 8,42,0 1,30,0 8,42,0 1,31,0 8,42,0 1,32,0 8,42,0 1,33,0 8,42,0 1,34,0 8,42,0 1,35,0 8,42,0 1,36,0 8,42,0 1,37,0 8,42,0 1,38,0 8,42,0 1,39,0 8,42,0 1,40,0 8,42,0 1,41,0 8,42,0 1,42,0 8,63,0 1,43,0 8,63,0 1,44,0 8,63,0 1,45,0 8,63,0 1,46,0 8,63,0 1,47,0 8,63,0 1,48,0 8,63,0 1,49,0 8,63,0 1,50,0 8,63,0 1,51,0 8,63,0 1,52,0 8,63,0 1,53,0 8,63,0 1,54,0 8,63,0 1,55,0 8,63,0 1,56,0 8,63,0 1,57,0 8,63,0 1,58,0 8,63,0 1,59,0 8,63,0 1,60,0 8,63,0 1,61,0 8,63,0 1,62,0 8,63,0 1,63,0 8,94,0 1,64,0 8,94,0 1,65,0 8,94,0 1,66,0 8,94,0 1,67,0 8,94,0 1,68,0 8,94,0 1,69,0 8,94,0 1,70,0 8,94,0 1,71,0 8,94,0 1,72,0 8,94,0 1,73,0 8,94,0 1,74,0 8,94,0 1,75,0 8,94,0 1,76,0 8,94,0 1,77,0 8,94,0 1,78,0 8,94,0 1,79,0 8,94,0 1,80,0 8,94,0 1,81,0 8,94,0 1,82,0 8,94,0 1,83,0 8,94,0 1,84,0 8,94,0 1,85,0 8,94,0 1,86,0 8,94,0 1,87,0 8,94,0 1,88,0 8,94,0 1,89,0 8,94,0 1,90,0 8,94,0 1,91,0 8,94,0 1,92,0 8,94,0 1,93,0 8,94,0 1,94,0 8,141,0 1,95,0 8,141,0 1,96,0 8,141,0 1,97,0 8,141,0 1,98,0 8,141,0 1,99,0 8,141,0 2,0,0 2,1,0 2,2,0 2,3,0 2,4,0 2,5,0 2,6,0 2,7,0 2,8,0 2,9,0 2,10,0 2,11,0 2,12,0 2,13,0 2,14,0 2,15,0 2,16,0 2,17,0 2,18,0 2,19,0 2,20,0 2,21,0 2,22,0 2,23,0 2,24,0 2,25,0 2,26,0 2,27,0 2,28,0 2,29,0 2,30,0 2,31,0 2,32,0 2,33,0 2,34,0 2,35,0 2,36,0 2,37,0 2,38,0 2,39,0 2,40,0 2,41,0 2,42,0 2,43,0 2,44,0 2,45,0 2,46,0 2,47,0 2,48,0 2,49,0 2,50,0 2,51,0 2,52,0 2,53,0 2,54,0 2,55,0 2,56,0 2,57,0 2,58,0 2,59,0 2,60,0 2,61,0 2,62,0 2,63,0 2,64,0 2,65,0 2,66,0 2,67,0 2,68,0 2,69,0 2,70,0 2,71,0 2,72,0 2,73,0 2,74,0 2,75,0 2,76,0 2,77,0 2,78,0 2,79,0 2,80,0 2,81,0 2,82,0 2,83,0 2,84,0 2,85,0 2,86,0 2,87,0 2,88,0 2,89,0 2,90,0 2,91,0 2,92,0 2,93,0 2,94,0 2,95,0 2,96,0 2,97,0 2,98,0 2,99,0 1,100,0 3,100,5 3,100,103 1,101,0 3,101,5 3,101,100 1,102,0 3,102,0 3,102,100 4,100,0 5,100,0 4,101,0 5,101,1 4,102,0 5,102,2 6,0,0 7,0,0 2,100,0 2,101,0 2,102,0 1,103,0 3,103,5 3,103,103 1,104,0 3,104,5 3,104,100 1,105,0 3,105,0 3,105,100 4,103,0 5,103,0 4,104,0 5,104,1 4,105,0 5,105,2 6,0,0 7,0,0 2,103,0 2,104,0 2,105,0
+PASS engine throw growth/no-growth; retry and repeated cleanup, no double destroy
+PASS no-growth publication performs no allocation
+FAIL orphan=1 existing=0; bad_alloc propagated; owned entries cleaned once
+FAIL orphan=1 existing=1; bad_alloc propagated; owned entries cleaned once
+PASS baseline dual failure reaches engine first
+
+fixed:
+SUCCESS_TRACE 1757530106 1,0,0 8,1,0 1,1,0 8,2,0 1,2,0 8,3,0 1,3,0 8,4,0 1,4,0 8,6,0 1,5,0 8,6,0 1,6,0 8,9,0 1,7,0 8,9,0 1,8,0 8,9,0 1,9,0 8,13,0 1,10,0 8,13,0 1,11,0 8,13,0 1,12,0 8,13,0 1,13,0 8,19,0 1,14,0 8,19,0 1,15,0 8,19,0 1,16,0 8,19,0 1,17,0 8,19,0 1,18,0 8,19,0 1,19,0 8,28,0 1,20,0 8,28,0 1,21,0 8,28,0 1,22,0 8,28,0 1,23,0 8,28,0 1,24,0 8,28,0 1,25,0 8,28,0 1,26,0 8,28,0 1,27,0 8,28,0 1,28,0 8,42,0 1,29,0 8,42,0 1,30,0 8,42,0 1,31,0 8,42,0 1,32,0 8,42,0 1,33,0 8,42,0 1,34,0 8,42,0 1,35,0 8,42,0 1,36,0 8,42,0 1,37,0 8,42,0 1,38,0 8,42,0 1,39,0 8,42,0 1,40,0 8,42,0 1,41,0 8,42,0 1,42,0 8,63,0 1,43,0 8,63,0 1,44,0 8,63,0 1,45,0 8,63,0 1,46,0 8,63,0 1,47,0 8,63,0 1,48,0 8,63,0 1,49,0 8,63,0 1,50,0 8,63,0 1,51,0 8,63,0 1,52,0 8,63,0 1,53,0 8,63,0 1,54,0 8,63,0 1,55,0 8,63,0 1,56,0 8,63,0 1,57,0 8,63,0 1,58,0 8,63,0 1,59,0 8,63,0 1,60,0 8,63,0 1,61,0 8,63,0 1,62,0 8,63,0 1,63,0 8,94,0 1,64,0 8,94,0 1,65,0 8,94,0 1,66,0 8,94,0 1,67,0 8,94,0 1,68,0 8,94,0 1,69,0 8,94,0 1,70,0 8,94,0 1,71,0 8,94,0 1,72,0 8,94,0 1,73,0 8,94,0 1,74,0 8,94,0 1,75,0 8,94,0 1,76,0 8,94,0 1,77,0 8,94,0 1,78,0 8,94,0 1,79,0 8,94,0 1,80,0 8,94,0 1,81,0 8,94,0 1,82,0 8,94,0 1,83,0 8,94,0 1,84,0 8,94,0 1,85,0 8,94,0 1,86,0 8,94,0 1,87,0 8,94,0 1,88,0 8,94,0 1,89,0 8,94,0 1,90,0 8,94,0 1,91,0 8,94,0 1,92,0 8,94,0 1,93,0 8,94,0 1,94,0 8,141,0 1,95,0 8,141,0 1,96,0 8,141,0 1,97,0 8,141,0 1,98,0 8,141,0 1,99,0 8,141,0 2,0,0 2,1,0 2,2,0 2,3,0 2,4,0 2,5,0 2,6,0 2,7,0 2,8,0 2,9,0 2,10,0 2,11,0 2,12,0 2,13,0 2,14,0 2,15,0 2,16,0 2,17,0 2,18,0 2,19,0 2,20,0 2,21,0 2,22,0 2,23,0 2,24,0 2,25,0 2,26,0 2,27,0 2,28,0 2,29,0 2,30,0 2,31,0 2,32,0 2,33,0 2,34,0 2,35,0 2,36,0 2,37,0 2,38,0 2,39,0 2,40,0 2,41,0 2,42,0 2,43,0 2,44,0 2,45,0 2,46,0 2,47,0 2,48,0 2,49,0 2,50,0 2,51,0 2,52,0 2,53,0 2,54,0 2,55,0 2,56,0 2,57,0 2,58,0 2,59,0 2,60,0 2,61,0 2,62,0 2,63,0 2,64,0 2,65,0 2,66,0 2,67,0 2,68,0 2,69,0 2,70,0 2,71,0 2,72,0 2,73,0 2,74,0 2,75,0 2,76,0 2,77,0 2,78,0 2,79,0 2,80,0 2,81,0 2,82,0 2,83,0 2,84,0 2,85,0 2,86,0 2,87,0 2,88,0 2,89,0 2,90,0 2,91,0 2,92,0 2,93,0 2,94,0 2,95,0 2,96,0 2,97,0 2,98,0 2,99,0 1,100,0 3,100,5 3,100,103 1,101,0 3,101,5 3,101,100 1,102,0 3,102,0 3,102,100 4,100,0 5,100,0 4,101,0 5,101,1 4,102,0 5,102,2 6,0,0 7,0,0 2,100,0 2,101,0 2,102,0 1,103,0 3,103,5 3,103,103 1,104,0 3,104,5 3,104,100 1,105,0 3,105,0 3,105,100 4,103,0 5,103,0 4,104,0 5,104,1 4,105,0 5,105,2 6,0,0 7,0,0 2,103,0 2,104,0 2,105,0
+PASS engine throw growth/no-growth; retry and repeated cleanup, no double destroy
+PASS no-growth publication performs no allocation
+PASS orphan=0 existing=0; bad_alloc propagated; owned entries cleaned once
+PASS orphan=0 existing=1; bad_alloc propagated; owned entries cleaned once
+PASS preflight dual failure propagates bad_alloc before engine call
+
+PASS baseline red / fixed green; successful engine trace + capacity sequence equal
+$ python -B tests/run_inherited_boundaries.py
+initialize exit=0 PASS initialize
+
+boundary exit=0 PASS boundary
+
+sparse exit=0 PASS sparse
+
+retry exit=0 PASS retry
+
+failure exit=0 PASS failure
+
+limit exit=0 PASS limit
+
+domain exit=0 PASS domain
+
+route exit=0 route calls avoided=7443; PASS route
+
+stress exit=0 PASS stress
+
+Expected green results confirmed; C:\Users\Alexander\AppData\Local\Temp\opencode\ri-package-tests-a7s0h6z9\package\logs\fragments-green.log
+$ python -B tests/run_propagation.py
+"D:\110m_Programme_Special_AN517-41\civ4coredll-deps\Microsoft Visual C++ Toolkit 2003\bin\cl.exe" /nologo /MD /EHsc /O2 "/ID:\110m_Programme_Special_AN517-41\civ4coredll-deps\Microsoft Visual C++ Toolkit 2003\include" /IC:\Users\Alexander\AppData\Local\Temp\opencode\ri-package-tests-a7s0h6z9\package\source\GameCore\CvGameCoreDLL C:\Users\Alexander\AppData\Local\Temp\opencode\ri-package-tests-a7s0h6z9\package\tests\propagation.cpp /FeC:\Users\Alexander\AppData\Local\Temp\opencode\ri-package-tests-a7s0h6z9\package\tests\propagation.exe /FoC:\Users\Alexander\AppData\Local\Temp\opencode\ri-package-tests-a7s0h6z9\package\tests\propagation.obj /link "/LIBPATH:D:\110m_Programme_Special_AN517-41\civ4coredll-deps\Microsoft Visual C++ Toolkit 2003\lib" "/LIBPATH:D:\110m_Programme_Special_AN517-41\civ4coredll-deps\Microsoft Platform SDK\Lib"
+propagation.cpp
+PASS: 20 recursive/iterative comparisons, 20000-node chain, invalid count, self-link.
+
+$ python -B tests/test_compatibility.py
+compatibility_test.cpp
+PASS: real save boundary -> 210x90; r5469 reproduces 0x210 rejection; r5484 read/write byte roundtrip.
+PASS: 144 guard boundaries against 64-bit oracle; no weakened dimension check.
+
+$ C:\Users\Alexander\AppData\Local\Temp\opencode\python244\python.exe optional/python/validation/test_differential.py
+barb dense 0 work {'distance': 56, 'eq': 224} -> {'distance': 56, 'eq': 0} neighborhoods {'selection': 0, 'tree': [[0, 1, 2, 3, 4, 5, 6, 7], [1, 0, 2, 3, 4, 5, 6, 7], [2, 0, 1, 3, 4, 5, 6, 7], [3, 0, 1, 2, 4, 5, 6, 7], [4, 0, 1, 2, 3, 5, 6, 7], [5, 0, 1, 2, 3, 4, 6, 7], [6, 0, 1, 2, 3, 4, 5, 7], [7, 0, 1, 2, 3, 4, 5, 6]], 'population': 36}
+barb dense 998 work {'distance': 56, 'eq': 224} -> {'distance': 56, 'eq': 0} neighborhoods {'selection': 0, 'tree': [[0, 1, 2, 3, 4, 5, 6, 7], [1, 0, 2, 3, 4, 5, 6, 7], [2, 0, 1, 3, 4, 5, 6, 7], [3, 0, 1, 2, 4, 5, 6, 7], [4, 0, 1, 2, 3, 5, 6, 7], [5, 0, 1, 2, 3, 4, 6, 7], [6, 0, 1, 2, 3, 4, 5, 7], [7, 0, 1, 2, 3, 4, 5, 6]], 'population': 36}
+barb isolated 0 work {'distance': 6, 'eq': 6} -> {'distance': 6, 'eq': 0} neighborhoods {'selection': 0, 'tree': [[0], [1], [2]], 'population': 2}
+barb isolated 998 work {'distance': 6, 'eq': 6} -> {'distance': 6, 'eq': 0} neighborhoods {'selection': 0, 'tree': [[0], [1], [2]], 'population': 2}
+barb ties 0 work {'distance': 6, 'eq': 8} -> {'distance': 6, 'eq': 0} neighborhoods {'selection': 1, 'tree': [[0, 1], [1, 0, 2], [2, 1]], 'population': 15}
+barb ties 998 work {'distance': 6, 'eq': 8} -> {'distance': 6, 'eq': 0} neighborhoods {'selection': 1, 'tree': [[0, 1], [1, 0, 2], [2, 1]], 'population': 15}
+barb wrapped 0 work {'distance': 6, 'eq': 8} -> {'distance': 6, 'eq': 0} neighborhoods {'selection': 0, 'tree': [[0, 1], [1, 0], [2]], 'population': 8}
+barb wrapped 998 work {'distance': 6, 'eq': 8} -> {'distance': 6, 'eq': 0} neighborhoods {'selection': 0, 'tree': [[0, 1], [1, 0], [2]], 'population': 8}
+barb single 0 work {'distance': 0, 'eq': 0} -> {'distance': 0, 'eq': 0} neighborhoods {'selection': 0, 'tree': [[0]], 'population': 1}
+barb single 998 work {'distance': 0, 'eq': 0} -> {'distance': 0, 'eq': 0} neighborhoods {'selection': 0, 'tree': [[0]], 'population': 1}
+barb empty 0 work {'distance': 0, 'eq': 0} -> {'distance': 0, 'eq': 0} neighborhoods {'selection': None, 'tree': [], 'population': None}
+barb empty 998 work {'distance': 0, 'eq': 0} -> {'distance': 0, 'eq': 0} neighborhoods {'selection': None, 'tree': [], 'population': None}
+barbarian selector: 18 fixtures across six tech sets; actual selector executed
+cultivation [0, 1, 2, 3, 4, 5, 6, 7] False False constant reads 176 -> 16 events 51
+cultivation [0, 1, 2, 3, 4, 5, 6, 7] False True constant reads 0 -> 16 events 2
+cultivation [0, 1, 2, 3, 4, 5, 6, 7] True False constant reads 176 -> 16 events 50
+cultivation [0, 1, 2, 3, 4, 5, 6, 7] True True constant reads 0 -> 16 events 1
+cultivation [0, 0, 2, 3, 4, 5, 6, 7] False False constant reads 176 -> 16 events 66
+cultivation [0, 0, 2, 3, 4, 5, 6, 7] False True constant reads 0 -> 16 events 2
+cultivation [0, 0, 2, 3, 4, 5, 6, 7] True False constant reads 176 -> 16 events 65
+cultivation [0, 0, 2, 3, 4, 5, 6, 7] True True constant reads 0 -> 16 events 1
+cultivation [-1, 1, 2, 3, 4, 5, 6, 7] False False constant reads 144 -> 16 events 41
+cultivation [-1, 1, 2, 3, 4, 5, 6, 7] False True constant reads 0 -> 16 events 2
+cultivation [-1, 1, 2, 3, 4, 5, 6, 7] True False constant reads 144 -> 16 events 40
+cultivation [-1, 1, 2, 3, 4, 5, 6, 7] True True constant reads 0 -> 16 events 1
+All eight complete files compile under 2.4.4 (#71, Oct 18 2006, 08:34:43) [MSC v.1310 32 bit (Intel)]
+slavery 360 fixtures; zero-slave work {'count': 0, 'enumerated': 20, 'snapshots': 1} -> {'count': 1, 'enumerated': 0, 'snapshots': 0}
+upgrade [] native calls 8 -> 8
+upgrade [0] native calls 8 -> 1
+upgrade [4] native calls 8 -> 5
+upgrade [7] native calls 8 -> 8
+upgrade [0, 1, 2, 3, 4, 5, 6, 7] native calls 8 -> 1
+upgrade callbacks (0, 0) [] probes 8 -> 8 trace events 0
+upgrade callbacks (0, 0) [0] probes 8 -> 1 trace events 0
+upgrade callbacks (0, 0) [0, 3, 7] probes 8 -> 1 trace events 0
+upgrade callbacks (1, 0) [] probes 8 -> 8 trace events 24
+upgrade callbacks (1, 0) [0] probes 8 -> 8 trace events 24
+upgrade callbacks (1, 0) [0, 3, 7] probes 8 -> 8 trace events 24
+upgrade callbacks (0, 1) [] probes 8 -> 8 trace events 24
+upgrade callbacks (0, 1) [0] probes 8 -> 8 trace events 24
+upgrade callbacks (0, 1) [0, 3, 7] probes 8 -> 8 trace events 24
+upgrade callbacks (1, 1) [] probes 8 -> 8 trace events 48
+upgrade callbacks (1, 1) [0] probes 8 -> 8 trace events 48
+upgrade callbacks (1, 1) [0, 3, 7] probes 8 -> 8 trace events 48
+upgrade callbacks (2, 0) [] probes 8 -> 8 trace events 24
+upgrade callbacks (2, 0) [0] probes 8 -> 8 trace events 24
+upgrade callbacks (2, 0) [0, 3, 7] probes 8 -> 8 trace events 24
+upgrade callbacks (0, -1) [] probes 8 -> 8 trace events 24
+upgrade callbacks (0, -1) [0] probes 8 -> 8 trace events 24
+upgrade callbacks (0, -1) [0, 3, 7] probes 8 -> 8 trace events 24
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 2.134s
+
+OK
+$ git apply --check --whitespace=nowarn D:\210_Projects\25_Civ4_RI\civ4mods-code_r5469_memallocationfailure\temp\refactor-optimization-patch-r5484\optional\python\validation\python-r5484.patch
+$ git apply --whitespace=nowarn D:\210_Projects\25_Civ4_RI\civ4mods-code_r5469_memallocationfailure\temp\refactor-optimization-patch-r5484\optional\python\validation\python-r5484.patch
+PASS optional patch applied outputs equal four overlay files after CRLF normalization

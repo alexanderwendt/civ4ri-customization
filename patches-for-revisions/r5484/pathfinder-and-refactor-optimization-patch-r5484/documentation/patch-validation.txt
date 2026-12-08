@@ -1,0 +1,5 @@
+PASS git apply --check --whitespace=nowarn D:\210_Projects\25_Civ4_RI\civ4mods-code_r5469_memallocationfailure\temp\refactor-optimization-patch-r5484\patches\cumulative-r5484.patch
+PASS git apply --whitespace=nowarn D:\210_Projects\25_Civ4_RI\civ4mods-code_r5469_memallocationfailure\temp\refactor-optimization-patch-r5484\patches\cumulative-r5484.patch
+PASS git apply --check --whitespace=nowarn D:\210_Projects\25_Civ4_RI\civ4mods-code_r5469_memallocationfailure\temp\refactor-optimization-patch-r5484\patches\helper-addition.patch
+PASS git apply --whitespace=nowarn D:\210_Projects\25_Civ4_RI\civ4mods-code_r5469_memallocationfailure\temp\refactor-optimization-patch-r5484\patches\helper-addition.patch
+PASS all 225 DLL source/support files + helper source equal after CRLF -> LF normalization; temporary baseline deleted.

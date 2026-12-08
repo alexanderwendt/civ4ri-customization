@@ -1,0 +1,274 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <limits.h>
+#include <new>
+#include <stdexcept>
+#include <algorithm>
+#include <vector>
+#define MAX_INT INT_MAX
+#define MAX_TEAMS 78
+#define MAX_PLAYERS 4
+#define NUM_DOMAIN_TYPES 4
+#define PROFILE_FUNC()
+#define FASSERT_BOUNDS(a,b,c,d) CHECK((c)>=(a) && (c)<(b))
+#define FAssertMsg(a,b) CHECK(a)
+#define CHECK(x) do { if (!(x)) throw std::runtime_error(#x); } while(0)
+#define SAFE_DELETE_ARRAY(p) do { delete[] (p); (p)=NULL; } while(0)
+typedef int TeamTypes;
+typedef int DomainTypes;
+typedef int PlayerTypes;
+typedef unsigned char byte;
+struct Stream {
+    std::vector<byte> bytes; size_t pos;
+    Stream():pos(0) {}
+    void Write(byte b) { bytes.push_back(b); }
+    void Write(int n,unsigned short* values) { for(int i=0;i<n;++i) { Write((byte)values[i]); Write((byte)(values[i]>>8)); } }
+    void Read(byte* b) { CHECK(pos<bytes.size()); *b=bytes[pos++]; }
+    void Read(int n,unsigned short* values) { for(int i=0;i<n;++i) { byte a,b; Read(&a); Read(&b); values[i]=a+(b<<8); } }
+};
+void RIValidateSaveCount(int n,int expected,const char*) { CHECK(n==0 || n==expected); }
+static bool failArray = false;
+void* operator new[](size_t n) throw(std::bad_alloc) {
+    if (failArray) throw std::bad_alloc();
+    void* p = malloc(n + 32);
+    if (!p) throw std::bad_alloc();
+    memset(p, 0xA5, n); memset((char*)p+n, 0, 32);
+    return p;
+}
+void operator delete[](void* p) throw() { free(p); }
+static bool pressure = false;
+bool NeedToFreeMemory() { return pressure; }
+struct CityStub { void setLayoutDirty(bool) {} };
+struct CvPlot {
+    short m_iGraphicsPageIndex;
+    unsigned short** m_apaiTeamCombatUnitDomainCount;
+    int builds, destroys;
+    CvPlot():m_iGraphicsPageIndex(-1),m_apaiTeamCombatUnitDomainCount(NULL),builds(0),destroys(0) {}
+    ~CvPlot() { if (m_apaiTeamCombatUnitDomainCount) { for(int i=0;i<MAX_TEAMS;++i) delete[] m_apaiTeamCombatUnitDomainCount[i]; delete[] m_apaiTeamCombatUnitDomainCount; } }
+    static void EvictGraphicsIfNecessary();
+    static void notePageRenderStart(int);
+    void pageGraphicsOut();
+    void setShouldHaveFullGraphics(bool);
+    void setLayoutDirty(bool) {}
+    CityStub* getPlotCity() { return NULL; }
+    void updateSymbols() { ++builds; }
+    void updateFeatureSymbol() {}
+    void updateRiverSymbol() {}
+    void updateRouteSymbol() {}
+    void updateCenterUnit() {}
+    void destroyGraphics() { ++destroys; }
+    unsigned short getCombatUnitDomainCount(TeamTypes,DomainTypes) const;
+    void setCombatUnitDomainCount(TeamTypes,DomainTypes,int);
+    void readDomain(Stream*);
+    void writeDomain(Stream*);
+};
+struct LegacyPlot: CvPlot {
+    unsigned short getCombatUnitDomainCount(TeamTypes,DomainTypes) const;
+    void setCombatUnitDomainCount(TeamTypes,DomainTypes,int);
+};
+/*PAGER*/
+/*DOMAIN*/
+/*LEGACY*/
+/*SERIAL*/
+
+struct IDInfo { int id; IDInfo():id(-1) {} void reset() { id=-1; } };
+struct CvCity {
+    int x,y,team,owner,region,id;
+    CvCity():x(0),y(0),team(0),owner(0),region(0),id(0) {}
+    int getTeam() const { return team; }
+    int getOwnerINLINE() const { return owner; }
+    int getX_INLINE() const { return x; }
+    int getY_INLINE() const { return y; }
+    int area() const { return region; }
+    IDInfo getIDInfo() const { IDInfo a; a.id=id; return a; }
+};
+struct CvPlayer {
+    int team;
+    std::vector<CvCity*> cities;
+    int getTeam() const { return team; }
+    CvCity* firstCity(int* i) { *i=0; return cities.empty()?NULL:cities[0]; }
+    CvCity* nextCity(int* i) { ++*i; return *i<(int)cities.size()?cities[*i]:NULL; }
+} players[MAX_PLAYERS];
+#define GET_PLAYER(i) players[i]
+struct Globals {
+    bool callback; int finder;
+    int& getRouteFinder() { return finder; }
+    bool getUSE_CAN_BUILD_CALLBACK() { return callback; }
+} GC;
+struct Finder {
+    int calls,resets,callbackCalls;
+    CvCity* mutation;
+    bool connected[64][64];
+    void ForceReset(int*) { ++resets; }
+    bool GeneratePath(int*,int,int,int x,int y,bool,int,bool) {
+        ++calls; if(GC.callback) { ++callbackCalls; if(mutation) mutation->x=10; } return connected[x][y];
+    }
+} finder;
+struct DLL { Finder* getFAStarIFace() { return &finder; } } dll, *gDLL=&dll;
+int plotDistance(int x,int y,int a,int b) { int dx=abs(x-a),dy=abs(y-b); return std::max(dx,dy)+std::min(dx,dy)/2; }
+struct CvCityAI: CvCity {
+    IDInfo m_routeToCity;
+    void AI_updateRouteToCity();
+    void oldUpdate();
+};
+/*ROUTE*/
+/*OLDROUTE*/
+
+void setup(int n) {
+    pagingTable = new GraphicsPagingInfo[n];
+    memset(pagingTable,0,n*sizeof(*pagingTable));
+    iPageTableSize=n; iNumPagedInPlots=0; iCurrentSeq=0; iRenderStartSeq=0;
+}
+void invariants(CvPlot* plots,int n) {
+    int count=0;
+    for(int i=0;i<iPageTableSize;++i) if(pagingTable[i].pPlot) {
+        ++count; CHECK(pagingTable[i].pPlot->m_iGraphicsPageIndex==i);
+    }
+    CHECK(count==iNumPagedInPlots);
+    for(int j=0;j<n;++j) if(plots[j].m_iGraphicsPageIndex!=-1) {
+        CHECK(plots[j].m_iGraphicsPageIndex>=0 && plots[j].m_iGraphicsPageIndex<iPageTableSize);
+        CHECK(pagingTable[plots[j].m_iGraphicsPageIndex].pPlot==&plots[j]);
+    }
+}
+unsigned int randomState=12345;
+unsigned int nextRandom() { randomState=1664525*randomState+1013904223; return randomState; }
+void test(const char* name) {
+    if (!strcmp(name,"initialize")) {
+        int slot=allocateNewPagingEntry();
+        CHECK(slot>=0 && slot<iPageTableSize);
+        for(int i=0;i<iPageTableSize;++i) CHECK(pagingTable[i].pPlot==NULL && pagingTable[i].iSeq==0);
+        CHECK(iNumPagedInPlots==0);
+        // Inconsistent/full search must fail before the caller publishes -1.
+        CvPlot p;
+        for(int j=0;j<iPageTableSize;++j) pagingTable[j].pPlot=&p;
+        bool caught=false;
+        try { allocateNewPagingEntry(); } catch(const std::bad_alloc&) { caught=true; }
+        CHECK(caught && iNumPagedInPlots==0);
+    } else if (!strcmp(name,"boundary")) {
+        setup(64);
+        for(int i=0;i<128;++i) CHECK(findFreePagingTableSlot()==i%64);
+    } else if (!strcmp(name,"sparse")) {
+        setup(128); CvPlot p;
+        pagingTable[127].pPlot=&p; pagingTable[127].iSeq=1;
+        iNumPagedInPlots=1; iRenderStartSeq=2;
+        CHECK(findOldestEvictablePagingEntry()==127);
+    } else if (!strcmp(name,"retry")) {
+        setup(64); CvPlot p;
+        p.setShouldHaveFullGraphics(true); pressure=true;
+        CvPlot::EvictGraphicsIfNecessary(); CHECK(p.m_iGraphicsPageIndex!=-1);
+        iCurrentSeq=10; CvPlot::notePageRenderStart(1);
+        CvPlot::EvictGraphicsIfNecessary(); CHECK(p.m_iGraphicsPageIndex==-1);
+        CHECK(p.destroys==1 && iNumPagedInPlots==0);
+    } else if (!strcmp(name,"failure")) {
+        CvPlot first; failArray=true; bool firstCaught=false;
+        try { first.setShouldHaveFullGraphics(true); } catch(const std::bad_alloc&) { firstCaught=true; }
+        failArray=false;
+        CHECK(firstCaught && pagingTable==NULL && iPageTableSize==0 && iNumPagedInPlots==0);
+        CHECK(first.m_iGraphicsPageIndex==-1 && first.builds==0 && iCurrentSeq==0);
+        setup(64); CvPlot p[65];
+        for(int i=0;i<64;++i) p[i].setShouldHaveFullGraphics(true);
+        GraphicsPagingInfo* previous=pagingTable;
+        failArray=true; bool caught=false;
+        try { p[64].setShouldHaveFullGraphics(true); } catch(const std::bad_alloc&) { caught=true; }
+        failArray=false;
+        CHECK(caught && pagingTable==previous && iPageTableSize==64);
+        CHECK(iNumPagedInPlots==64 && p[64].m_iGraphicsPageIndex==-1 && p[64].builds==0);
+        p[64].setShouldHaveFullGraphics(true); invariants(p,65);
+        for(int j=65;j<iPageTableSize;++j) CHECK(pagingTable[j].pPlot==NULL && pagingTable[j].iSeq==0);
+    } else if (!strcmp(name,"limit")) {
+        setup(32768); CvPlot p;
+        for(int i=0;i<32768;++i) pagingTable[i].pPlot=&p;
+        pagingTable[32767].pPlot=NULL; iNumPagedInPlots=32767;
+        p.setShouldHaveFullGraphics(true); CHECK(p.m_iGraphicsPageIndex==32767);
+        iNumPagedInPlots=32768; bool caught=false;
+        try { allocateNewPagingEntry(); } catch(const std::bad_alloc&) { caught=true; }
+        CHECK(caught && iNumPagedInPlots==32768 && iPageTableSize==32768);
+    } else if (!strcmp(name,"domain")) {
+        CvPlot p; LegacyPlot old;
+        p.setCombatUnitDomainCount(77,3,0); CHECK(p.m_apaiTeamCombatUnitDomainCount==NULL);
+        Stream absent; p.writeDomain(&absent); CHECK(absent.bytes.size()==1 && absent.bytes[0]==0);
+        CvPlot loaded; loaded.readDomain(&absent); CHECK(loaded.getCombatUnitDomainCount(77,3)==0);
+        p.setCombatUnitDomainCount(0,0,7);
+        old.setCombatUnitDomainCount(0,0,7);
+        p.setCombatUnitDomainCount(77,3,0); CHECK(p.m_apaiTeamCombatUnitDomainCount[77]==NULL);
+        Stream sparse; p.writeDomain(&sparse); loaded.readDomain(&sparse);
+        CHECK(loaded.getCombatUnitDomainCount(0,0)==7 && loaded.getCombatUnitDomainCount(77,3)==0);
+        CHECK(loaded.m_apaiTeamCombatUnitDomainCount[77]==NULL);
+        for(int i=0;i<20000;++i) {
+            int t=nextRandom()%78,d=nextRandom()%4,v=(i%3)?nextRandom()%65536:0;
+            p.setCombatUnitDomainCount(t,d,v); old.setCombatUnitDomainCount(t,d,v);
+            for(int a=0;a<78;++a) for(int b=0;b<4;++b) CHECK(p.getCombatUnitDomainCount(a,b)==old.getCombatUnitDomainCount(a,b));
+        }
+        p.setCombatUnitDomainCount(0,0,0); CHECK(p.m_apaiTeamCombatUnitDomainCount[0]!=NULL);
+        old.setCombatUnitDomainCount(0,0,0);
+        Stream before,after; old.writeDomain(&before); loaded.readDomain(&before); loaded.writeDomain(&after);
+        CHECK(before.bytes==after.bytes && before.pos==before.bytes.size());
+        Stream optimized; p.writeDomain(&optimized); CHECK(optimized.bytes==before.bytes);
+        for(int t=0;t<78;++t) for(int d=0;d<4;++d) CHECK(loaded.getCombatUnitDomainCount(t,d)==p.getCombatUnitDomainCount(t,d));
+    } else if (!strcmp(name,"route")) {
+        CvCityAI source; CvCity cities[48];
+        int saved=0;
+        GC.callback=false;
+        for(int empty=0;empty<4;++empty) players[empty].team=0;
+        source.AI_updateRouteToCity(); CHECK(source.m_routeToCity.id==-1);
+        players[0].cities.push_back(&source);
+        source.AI_updateRouteToCity(); CHECK(source.m_routeToCity.id==-1);
+        cities[0].x=cities[1].x=3; cities[0].id=1; cities[1].id=2;
+        players[0].cities.push_back(&cities[0]); players[0].cities.push_back(&cities[1]);
+        source.AI_updateRouteToCity(); CHECK(source.m_routeToCity.id==1);
+        finder.connected[3][0]=true; source.AI_updateRouteToCity(); CHECK(source.m_routeToCity.id==-1);
+        // Enabled callbacks may mutate game state: retain post-query distance timing too.
+        finder.connected[3][0]=false; cities[1].x=5;
+        GC.callback=true; finder.mutation=&source; source.x=0;
+        source.oldUpdate(); int mutatedExpected=source.m_routeToCity.id; source.x=0;
+        source.AI_updateRouteToCity(); CHECK(source.m_routeToCity.id==mutatedExpected);
+        finder.mutation=NULL; source.x=0;
+        for(int round=0;round<2000;++round) {
+            GC.callback=round%2!=0;
+            for(int t=0;t<4;++t) { players[t].cities.clear(); players[t].team=t%2; }
+            players[0].cities.push_back(&source);
+            for(int i=0;i<48;++i) {
+                cities[i].x=1+nextRandom()%31; cities[i].y=nextRandom()%32;
+                cities[i].id=i+1; cities[i].region=(i%7==0)?1:0;
+                players[i%4].cities.push_back(&cities[i]);
+                finder.connected[cities[i].x][cities[i].y]=round%4==0 || nextRandom()%3==0;
+            }
+            finder.calls=finder.resets=finder.callbackCalls=0;
+            source.oldUpdate(); int expected=source.m_routeToCity.id, calls=finder.calls, callbacks=finder.callbackCalls;
+            CHECK(finder.resets==1);
+            finder.calls=finder.resets=finder.callbackCalls=0;
+            source.AI_updateRouteToCity(); CHECK(source.m_routeToCity.id==expected && finder.resets==1);
+            CHECK(finder.calls<=calls);
+            if(GC.callback) CHECK(finder.calls==calls && finder.callbackCalls==callbacks);
+            else saved+=calls-finder.calls;
+        }
+        CHECK(saved>0); printf("route calls avoided=%d; ",saved);
+    } else if (!strcmp(name,"stress")) {
+        const int n=1400; CvPlot p[n];
+        for(int i=0;i<n;++i) p[i].setShouldHaveFullGraphics(true);
+        for(int k=0;k<50000;++k) {
+            int j=nextRandom()%n;
+            p[j].setShouldHaveFullGraphics(nextRandom()%3!=0);
+            if(k%41==0) CvPlot::notePageRenderStart(10);
+            int expected=-1, oldest=MAX_INT;
+            for(int a=0;a<n;++a) if(p[a].m_iGraphicsPageIndex!=-1) {
+                int slot=p[a].m_iGraphicsPageIndex, seq=pagingTable[slot].iSeq;
+                if(seq<iRenderStartSeq && (seq<oldest || (seq==oldest && slot<expected))) { oldest=seq; expected=slot; }
+            }
+            CHECK(findOldestEvictablePagingEntry()==expected);
+            if(k%97==0) { pressure=true; CvPlot::EvictGraphicsIfNecessary(); pressure=false; }
+            invariants(p,n);
+        }
+        for(int b=0;b<n;++b) { p[b].pageGraphicsOut(); p[b].pageGraphicsOut(); }
+        CHECK(iNumPagedInPlots==0);
+        for(int c=0;c<n;++c) p[c].setShouldHaveFullGraphics(true);
+        invariants(p,n);
+    } else throw std::runtime_error("unknown case");
+}
+int main(int argc,char** argv) {
+    if(argc!=2) return 2;
+    try { test(argv[1]); printf("PASS %s\n",argv[1]); }
+    catch(const std::exception& e) { printf("FAIL %s: %s\n",argv[1],e.what()); return 1; }
+    return 0;
+}

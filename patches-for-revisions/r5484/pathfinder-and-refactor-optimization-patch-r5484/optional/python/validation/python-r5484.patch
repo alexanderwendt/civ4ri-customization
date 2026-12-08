@@ -1,0 +1,67 @@
+--- a/Assets/Python/Components/Contrib/MonkeyTools.py
++++ b/Assets/Python/Components/Contrib/MonkeyTools.py
+@@ -107,7 +107,13 @@
+ ######################################################
+ 
+ def checkAnyUpgrade(pUnit):
+-	return (len(getPossibleUpgrades(pUnit)) > 0)
++	# Training callbacks may consume RNG or change state even after a valid upgrade.
++	if gc.getDefineINT("USE_CAN_TRAIN_CALLBACK") or gc.getDefineINT("USE_CANNOT_TRAIN_CALLBACK"):
++		return (len(getPossibleUpgrades(pUnit)) > 0)
++	for i in range(gc.getNumUnitInfos()):
++		if pUnit.canUpgrade(i, true):
++			return True
++	return False
+ 
+ ######################################################
+ ### 	function returns a string which contains all the 
+--- a/Assets/Python/CvEventManager.py
++++ b/Assets/Python/CvEventManager.py
+@@ -611,6 +611,10 @@
+ 		CvTopCivs.CvTopCivs().turnChecker(iGameTurn)
+ 
+ 		# Absinthe: cultivation improvements has an automatic chance to spawn the corresponding resource
++		cultivations = ((con.iImpWheatCultivation, con.iWheat, 100), (con.iImpCornCultivation, con.iCorn, 100),
++						(con.iImpRiceCultivation, con.iRice, 100), (con.iImpPotatoCultivation, con.iPotato, 100),
++						(con.iImpGrapeCultivationFrance, con.iWine, 100), (con.iImpSpiceCultivationDravida, con.iSpices, 100),
++						(con.iImpCoffeeCultivationEthiopia, con.iCoffee, 100), (con.iImpDyeCultivationCarthage, con.iDye, 100))
+ 		for iX in range(gc.getMap().getGridWidth()):
+ 			for iY in range(gc.getMap().getGridHeight()):
+ 				pPlot = gc.getMap().plot(iX, iY)
+@@ -619,10 +623,7 @@
+ 				# only check if the tile is inside anyone's cultural borders and there is an improvement
+ 				if iOwner != -1:
+ 					if iImprovementType != -1:
+-						for tCultivation in [(con.iImpWheatCultivation, con.iWheat, 100), (con.iImpCornCultivation, con.iCorn, 100),
+-												(con.iImpRiceCultivation, con.iRice, 100), (con.iImpPotatoCultivation, con.iPotato, 100),
+-												(con.iImpGrapeCultivationFrance, con.iWine, 100), (con.iImpSpiceCultivationDravida, con.iSpices, 100),
+-												(con.iImpCoffeeCultivationEthiopia, con.iCoffee, 100), (con.iImpDyeCultivationCarthage, con.iDye, 100)]:
++						for tCultivation in cultivations:
+ 							iCultivation, iBonus, iChance = tCultivation
+ 							if iImprovementType == iCultivation:
+ 								iRand = gc.getGame().getSorenRandNum(100, "successful cultivation")
+--- a/Assets/Python/Components/BarbCiv.py
++++ b/Assets/Python/Components/BarbCiv.py
+@@ -104,7 +104,7 @@
+ 
+ 					# Build a list of cities close to this city
+ 					for j in range(0,len(barbCityList)) :
+-						if( not barbCityList[j] in closeCityList ) :
++						if j != i:
+ 							jx = barbCityList[j].getX()
+ 							jy = barbCityList[j].getY()
+ 							# I think this will catch cities close over edge of map ...
+--- a/Assets/Python/Components/SlaveryRebellion.py
++++ b/Assets/Python/Components/SlaveryRebellion.py
+@@ -325,8 +325,10 @@
+ 			# 50% possibility
+ 			# Added by Mexico 11.12.2006
+ 
++			iSlaveClass = gc.getInfoTypeForString("UNITCLASS_SLAVE")
++			if iSlaveClass >= 0 and pPlayer.getUnitClassCount(iSlaveClass) == 0:
++				return
+ 			unitList = PyPlayer(iPlayer).getUnitList()
+-			iSlaveClass = gc.getInfoTypeForString("UNITCLASS_SLAVE")
+ 
+ 			if (pPlayer.isBarbarian()):
+ 				iReplacementUnitType = selectSlaveRebel(pPlayer)

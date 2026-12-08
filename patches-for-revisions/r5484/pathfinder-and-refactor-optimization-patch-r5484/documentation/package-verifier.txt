@@ -1,0 +1,7 @@
+Read-only verifier command: python -B build/verify_package.py
+PASS complete manifest: 304 files; approved DLL/helper; both PDB GUID/age matches
+PASS 225 final source files + helper provenance; DLL PE32/x86/LARGEADDRESSAWARE; 1418 exports; 1418 slots
+DLL GUID bytes/age: deb475fe39a16a48a880bd4aa800bff6 106
+Helper GUID bytes/age: 9833bcb96334d148a05a2b1f959f7623 1
+PASS negative checks: unexpected file, corrupted fixture, wrong helper PDB even after temporary manifest reseal rejected. Restored package passes.
+PASS no generated test binaries/objects/dumps/pyc shipped.

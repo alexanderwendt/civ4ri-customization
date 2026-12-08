@@ -1,0 +1,4 @@
+compatibility_test.cpp
+PASS: real save boundary -> 210x90; r5469 reproduces 0x210 rejection; r5484 read/write byte roundtrip.
+PASS: 144 guard boundaries against 64-bit oracle; no weakened dimension check.
+

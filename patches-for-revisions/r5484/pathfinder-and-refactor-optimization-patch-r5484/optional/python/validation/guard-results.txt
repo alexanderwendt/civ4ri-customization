@@ -1,0 +1,23 @@
+PASS: target contains exact original r5484 files (read-only check)
+Components/Contrib/MonkeyTools.py
+  original 8827181ab12cb1471d2c5cd787f1e3b5a62f79b691e486c011d4bb8f5cd67f3f
+  modified 71624a3ced3f5e5bd509b3b1250e25a9286c7e3dffd8da664ee6f7436cb4dfef
+CvEventManager.py
+  original df552e06caa79caff4dd448d2d615c16e628bf6c4ad57585d24bd82a94845b4a
+  modified 9279b9db567dfb07b3d64ffcda7db88001bad03187b4a113715ac93cf903f6e2
+Components/BarbCiv.py
+  original 9cb54c46e2c005ffe651155bf8955838db051b9df36ad2b42d23f565839eceaa
+  modified 53cd0be6fd78cfd061c17bd19338761e531bac9316384294ab9081ad0588836c
+Components/SlaveryRebellion.py
+  original 3e891e2b1bdd603edb119552b190b8cff231fb50e01afe7f254718c9c054bcb2
+  modified 299d195d05050d5e2c995382cebd753b0d0706f6605957c0f495cb8060b17297
+PASS: 255 immutable baseline files; four overlay files; patch and byte/CRLF guards
+Traceback (most recent call last):
+  File "D:\210_Projects\25_Civ4_RI\civ4mods-code_r5469_memallocationfailure\temp\Combined_Solution_r5484_optimized\python-validation\provenance.py", line 66, in <module>
+    main()
+    ~~~~^^
+  File "D:\210_Projects\25_Civ4_RI\civ4mods-code_r5469_memallocationfailure\temp\Combined_Solution_r5484_optimized\python-validation\provenance.py", line 47, in main
+    assert sha(target / rel) == expected['baseline_tree'][rel], 'Target differs from r5484: ' + rel
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Target differs from r5484: Components/Contrib/MonkeyTools.py
+PASS: mismatched target rejected (expected exit 1)

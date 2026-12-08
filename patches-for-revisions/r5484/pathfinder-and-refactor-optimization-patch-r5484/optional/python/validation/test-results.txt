@@ -1,0 +1,55 @@
+barb dense 0 work {'distance': 56, 'eq': 224} -> {'distance': 56, 'eq': 0} neighborhoods {'selection': 0, 'tree': [[0, 1, 2, 3, 4, 5, 6, 7], [1, 0, 2, 3, 4, 5, 6, 7], [2, 0, 1, 3, 4, 5, 6, 7], [3, 0, 1, 2, 4, 5, 6, 7], [4, 0, 1, 2, 3, 5, 6, 7], [5, 0, 1, 2, 3, 4, 6, 7], [6, 0, 1, 2, 3, 4, 5, 7], [7, 0, 1, 2, 3, 4, 5, 6]], 'population': 36}
+barb dense 998 work {'distance': 56, 'eq': 224} -> {'distance': 56, 'eq': 0} neighborhoods {'selection': 0, 'tree': [[0, 1, 2, 3, 4, 5, 6, 7], [1, 0, 2, 3, 4, 5, 6, 7], [2, 0, 1, 3, 4, 5, 6, 7], [3, 0, 1, 2, 4, 5, 6, 7], [4, 0, 1, 2, 3, 5, 6, 7], [5, 0, 1, 2, 3, 4, 6, 7], [6, 0, 1, 2, 3, 4, 5, 7], [7, 0, 1, 2, 3, 4, 5, 6]], 'population': 36}
+barb isolated 0 work {'distance': 6, 'eq': 6} -> {'distance': 6, 'eq': 0} neighborhoods {'selection': 0, 'tree': [[0], [1], [2]], 'population': 2}
+barb isolated 998 work {'distance': 6, 'eq': 6} -> {'distance': 6, 'eq': 0} neighborhoods {'selection': 0, 'tree': [[0], [1], [2]], 'population': 2}
+barb ties 0 work {'distance': 6, 'eq': 8} -> {'distance': 6, 'eq': 0} neighborhoods {'selection': 1, 'tree': [[0, 1], [1, 0, 2], [2, 1]], 'population': 15}
+barb ties 998 work {'distance': 6, 'eq': 8} -> {'distance': 6, 'eq': 0} neighborhoods {'selection': 1, 'tree': [[0, 1], [1, 0, 2], [2, 1]], 'population': 15}
+barb wrapped 0 work {'distance': 6, 'eq': 8} -> {'distance': 6, 'eq': 0} neighborhoods {'selection': 0, 'tree': [[0, 1], [1, 0], [2]], 'population': 8}
+barb wrapped 998 work {'distance': 6, 'eq': 8} -> {'distance': 6, 'eq': 0} neighborhoods {'selection': 0, 'tree': [[0, 1], [1, 0], [2]], 'population': 8}
+barb single 0 work {'distance': 0, 'eq': 0} -> {'distance': 0, 'eq': 0} neighborhoods {'selection': 0, 'tree': [[0]], 'population': 1}
+barb single 998 work {'distance': 0, 'eq': 0} -> {'distance': 0, 'eq': 0} neighborhoods {'selection': 0, 'tree': [[0]], 'population': 1}
+barb empty 0 work {'distance': 0, 'eq': 0} -> {'distance': 0, 'eq': 0} neighborhoods {'selection': None, 'tree': [], 'population': None}
+barb empty 998 work {'distance': 0, 'eq': 0} -> {'distance': 0, 'eq': 0} neighborhoods {'selection': None, 'tree': [], 'population': None}
+.barbarian selector: 18 fixtures across six tech sets; actual selector executed
+.cultivation [0, 1, 2, 3, 4, 5, 6, 7] False False constant reads 176 -> 16 events 51
+cultivation [0, 1, 2, 3, 4, 5, 6, 7] False True constant reads 0 -> 16 events 2
+cultivation [0, 1, 2, 3, 4, 5, 6, 7] True False constant reads 176 -> 16 events 50
+cultivation [0, 1, 2, 3, 4, 5, 6, 7] True True constant reads 0 -> 16 events 1
+cultivation [0, 0, 2, 3, 4, 5, 6, 7] False False constant reads 176 -> 16 events 66
+cultivation [0, 0, 2, 3, 4, 5, 6, 7] False True constant reads 0 -> 16 events 2
+cultivation [0, 0, 2, 3, 4, 5, 6, 7] True False constant reads 176 -> 16 events 65
+cultivation [0, 0, 2, 3, 4, 5, 6, 7] True True constant reads 0 -> 16 events 1
+cultivation [-1, 1, 2, 3, 4, 5, 6, 7] False False constant reads 144 -> 16 events 41
+cultivation [-1, 1, 2, 3, 4, 5, 6, 7] False True constant reads 0 -> 16 events 2
+cultivation [-1, 1, 2, 3, 4, 5, 6, 7] True False constant reads 144 -> 16 events 40
+cultivation [-1, 1, 2, 3, 4, 5, 6, 7] True True constant reads 0 -> 16 events 1
+.All eight complete files compile under 2.4.4 (#71, Oct 18 2006, 08:34:43) [MSC v.1310 32 bit (Intel)]
+.slavery 360 fixtures; zero-slave work {'count': 0, 'enumerated': 20, 'snapshots': 1} -> {'count': 1, 'enumerated': 0, 'snapshots': 0}
+.upgrade [] native calls 8 -> 8
+upgrade [0] native calls 8 -> 1
+upgrade [4] native calls 8 -> 5
+upgrade [7] native calls 8 -> 8
+upgrade [0, 1, 2, 3, 4, 5, 6, 7] native calls 8 -> 1
+.upgrade callbacks (0, 0) [] probes 8 -> 8 trace events 0
+upgrade callbacks (0, 0) [0] probes 8 -> 1 trace events 0
+upgrade callbacks (0, 0) [0, 3, 7] probes 8 -> 1 trace events 0
+upgrade callbacks (1, 0) [] probes 8 -> 8 trace events 24
+upgrade callbacks (1, 0) [0] probes 8 -> 8 trace events 24
+upgrade callbacks (1, 0) [0, 3, 7] probes 8 -> 8 trace events 24
+upgrade callbacks (0, 1) [] probes 8 -> 8 trace events 24
+upgrade callbacks (0, 1) [0] probes 8 -> 8 trace events 24
+upgrade callbacks (0, 1) [0, 3, 7] probes 8 -> 8 trace events 24
+upgrade callbacks (1, 1) [] probes 8 -> 8 trace events 48
+upgrade callbacks (1, 1) [0] probes 8 -> 8 trace events 48
+upgrade callbacks (1, 1) [0, 3, 7] probes 8 -> 8 trace events 48
+upgrade callbacks (2, 0) [] probes 8 -> 8 trace events 24
+upgrade callbacks (2, 0) [0] probes 8 -> 8 trace events 24
+upgrade callbacks (2, 0) [0, 3, 7] probes 8 -> 8 trace events 24
+upgrade callbacks (0, -1) [] probes 8 -> 8 trace events 24
+upgrade callbacks (0, -1) [0] probes 8 -> 8 trace events 24
+upgrade callbacks (0, -1) [0, 3, 7] probes 8 -> 8 trace events 24
+.
+----------------------------------------------------------------------
+Ran 7 tests in 3.040s
+
+OK
